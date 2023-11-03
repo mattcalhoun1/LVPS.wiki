@@ -1,4 +1,4 @@
-# Concept
+# Positioning Device Concept
 
 Ideally, a device that is easily mounted to a vehicle, robot, or other application would be as small as possible. The concept depicted here is one possibility. As you can see, the LIDAR housing makes up about half the size. LIDAR would not be required, and if it were included, it could be mounted to a vehicle separately from the rest of the unit (provided they are connected by a serial / USB cable).
 
@@ -12,6 +12,5 @@ Some suitable hardware choices may include:
 * *Raspberry Pi 5*: https://www.raspberrypi.com/products/raspberry-pi-5/
 * *2X Raspberry Pi Camera Module 3*:https://www.raspberrypi.com/products/camera-module-3/
 
-[[/images/vehicles/device_concept.png|Positioning Device Concept]
-
+![Positioning Device Concept](https://github.com/mattcalhoun1/LVPS/blob/main/images/vehicles/device_concept.png)
 
