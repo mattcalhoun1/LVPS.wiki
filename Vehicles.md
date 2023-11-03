@@ -19,7 +19,7 @@ I call this first prototype the _Observer_, as it is simply a reference device, 
 
 It does lack any capability to move around on its own. However, it does have the ability to aim cameras, as requested by the positioning software. It also does have onboard 360° LIDAR, which will help me develop improved accuracy when LIDAR is available. It should also allow me to see live position and heading via the onboard LCD character display, and also has WiFi connectivity, so it is able to use the separately-hosted LVPS REST service for downloading maps and vision models, uploading images, and logging its position.
 
-## Components
+## Observer Components
 All components were purchased from Amazon, PiShop.us, Yahboom, or Lowes. The combined purchase price of all these items was around $800.
 
 * *Jetson Nano Development Kit B01*: https://developer.nvidia.com/embedded/jetson-nano-developer-kit
