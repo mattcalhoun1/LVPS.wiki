@@ -1,25 +1,14 @@
-# Positioning Device Concept
-
-Ideally, a device that is easily mounted to a vehicle, robot, or other application would be as small as possible. The concept depicted here is one possibility. As you can see, the LIDAR housing makes up about half the size. LIDAR would not be required, and if it were included, it could be mounted to a vehicle separately from the rest of the unit (provided they are connected by a serial / USB cable). The same goes for the cameras, in that they could be mounted separately from the rest of the unit, as long as they are connected back to the main unit via ribbon cables.
-
-The device could be mounted upside down (maybe under a vehicle) or right side up, as long as it remains level.
-
-Also, ideally, this device should use components that can be easily acquired by anyone.
-
-Some suitable hardware choices may include:
-
-* *SLAMTEC RPlidar A3*: https://www.slamtec.ai/home/rplidar_a3/
-* *Raspberry Pi 5*: https://www.raspberrypi.com/products/raspberry-pi-5/
-* *2X Raspberry Pi Camera Module 3*:https://www.raspberrypi.com/products/camera-module-3/
-
-![Positioning Device Concept](https://github.com/mattcalhoun1/LVPS/blob/main/images/vehicles/device_concept.png)
-
-# First Prototype (Observer)
+# Concept
 I call this first prototype the _Observer_, as it is simply a reference device, which I can use to help me run the positioning software, gauge its accuracy, and make software improvements, without the added complication of vehicle movement. It is for collecting observations about the LVPS system.
 
-It does lack any capability to move around on its own. However, it does have the ability to aim cameras, as requested by the positioning software. It also does have onboard 360° LIDAR, which will help me develop improved accuracy when LIDAR is available. It should also allow me to see live position and heading via the onboard LCD character display, and also has WiFi connectivity, so it is able to use the separately-hosted LVPS REST service for downloading maps and vision models, uploading images, and logging its position.
+The handwritten drawing below shows the concept I had in mind for this simple-as-possible prototype. I didn't want to deal with tiny spaces, so I built the device in layers, and just bolted them all together at the end. It is pretty gigantic, but all the pieces are there, so I will be able to use this in proving out my positioning software.
 
-## Observer Components
+It does lack any capability to move around on its own. However, it does have the ability to aim cameras with 360° unobstructed views, as requested by the positioning software. It also does have onboard 360° LIDAR, which will help me develop improved accuracy when LIDAR is available. It should also allow me to see live position and heading via the onboard LCD character display, and also has WiFi connectivity, so it is able to use the separately-hosted LVPS REST service for downloading maps and vision models, uploading images, and logging its position.
+
+![Concept](https://github.com/mattcalhoun1/LVPS/blob/main/images/vehicles/observer/concept.png)
+
+
+# Components
 All components were purchased from Amazon, PiShop.us, Yahboom, or Lowes. The combined purchase price of all these items was around $800.
 
 
@@ -41,11 +30,23 @@ All components were purchased from Amazon, PiShop.us, Yahboom, or Lowes. The com
 | [Tripod on Wheels](https://www.amazon.com/dp/B09MYK3818?psc=1&ref=ppx_yo2ov_dt_b_product_details)  | ![Tripod on Wheels](https://github.com/mattcalhoun1/LVPS/blob/main/images/vehicles/tripod.png)  | The "drivetrain" on this thing is sort of _manual_. I will be pushing it wherever it needs to go. |
 | Other Miscellaneous Items | ![Miscellaneous Items](https://github.com/mattcalhoun1/LVPS/blob/main/images/vehicles/misc.png)  | additional materials included wires, aluminum framing, polycarbonate, acrylic, screws, and probably a few more things I'm forgetting. |
 
-## Observer Build
+# Build
 
-The cameras need fairly unobstructed view, and freedom to move, so they are right up on top. The LIDAR is a little more fragile, and only needs a small, but 360° view around the vehicle, so I buried it low, between the batteries, where it should not get bumped around. The LIDAR view is obstructed at the 4 corners, so we will be _LIDAR-blind_ to any landmarks or other object at those angles. Given that LIDAR is _nice-to-have_, but not absolutely required to estimate position, I think this is a good tradeoff.
+The cameras need fairly unobstructed view, and freedom to move, so they are right up on top. The LIDAR is a little more fragile, and only needs a small, but 360° view around the vehicle, so I buried it low, between the batteries, where it should not get bumped around. The LIDAR view is obstructed at the 4 corners, so we will be _LIDAR-blind_ to any landmarks or other object at those angles. Given that LIDAR is _nice-to-have_, but not absolutely required to estimate position, I think this nesting the LIDAR in that location offers good tradeoff.
 
-| Name  | Image | Description |
+These images/steps are not _exactly_ in order, but they do show the process that went into building this device. The build took a total of about 3 days.
+
+| Build Step  | Image | Description |
 | ------------- | ------------- | ------------- |
-| Name  | Image | Description |
+| Step 1 | ![Step 1](https://github.com/mattcalhoun1/LVPS/blob/main/images/vehicles/observer/build_1.png)  | I used the aluminum tubing and polycarbonate/acrylic to piece together 3 identical 8x10 bases, upon which I will place the various components. |
+| Step 2 | ![Step 2](https://github.com/mattcalhoun1/LVPS/blob/main/images/vehicles/observer/build_2.png)  | For the bottom layer, I added a couple of rails for securely mounting the LIDAR. |
+| Step 3 | ![Step 3](https://github.com/mattcalhoun1/LVPS/blob/main/images/vehicles/observer/build_3.png)  | Mounting and adjusting the servo/LIDAR voltage regulator. |
+| Step 4 | ![Step 4](https://github.com/mattcalhoun1/LVPS/blob/main/images/vehicles/observer/build_4.png)  | I added all the wiring that will be required from the bottom level (5v/6v/ground, serial LIDAR connection, etc) and mounted the LIDAR (carefully positioning to face 0° toward the front center of the vehicle). |
+| Step 5 | ![Step 5](https://github.com/mattcalhoun1/LVPS/blob/main/images/vehicles/observer/build_5.png)  | This is just a second view of the previous step. |
+| Step 6 | ![Step 6](https://github.com/mattcalhoun1/LVPS/blob/main/images/vehicles/observer/build_6.png)  | The second tier is placed, with the Jetson Nano and Arduino Due mounted on it (not yet wired). |
+| Step 7 | ![Step 7](https://github.com/mattcalhoun1/LVPS/blob/main/images/vehicles/observer/build_7.png)  | Wiring the Arduino Due. I wire a USB-c adapter to the Arduino, so I can use just a normal USB/USB-c cable to connect the Nano to the Due, rather than having to deal with any GPIO setup on the Nano (I found the Nano a bit of a hassle in that regard). |
+| Step 8 | ![Step 8](https://github.com/mattcalhoun1/LVPS/blob/main/images/vehicles/observer/build_8.png)  | The layers are finished, and I have added two rails to the top, upon which I have mounted the camera rotation/tilt bases I purchased from Yahboom. |
+
+
+
 
