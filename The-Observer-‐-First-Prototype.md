@@ -34,8 +34,6 @@ All components were purchased from Amazon, PiShop.us, Yahboom, or Lowes. The com
 
 The cameras need fairly unobstructed view, and freedom to move, so they are right up on top. The LIDAR is a little more fragile, and only needs a small, but 360° view around the vehicle, so I buried it low, between the batteries, where it should not get bumped around. The LIDAR view is obstructed at the 4 corners, so we will be _LIDAR-blind_ to any landmarks or other object at those angles. Given that LIDAR is _nice-to-have_, but not absolutely required to estimate position, I think this nesting the LIDAR in that location offers good tradeoff.
 
-These images/steps are not _exactly_ in order, but they do show the process that went into building this device. The build took a total of about 3 days.
-
 | Build Step  | Image | Description |
 | ------------- | ------------- | ------------- |
 | Step 1 | ![Step 1](https://github.com/mattcalhoun1/LVPS/blob/main/images/vehicles/observer/build_1.png)  | I used the aluminum tubing and polycarbonate/acrylic to piece together 3 identical 8x10 bases, upon which I will place the various components. |
@@ -47,6 +45,19 @@ These images/steps are not _exactly_ in order, but they do show the process that
 | Step 7 | ![Step 7](https://github.com/mattcalhoun1/LVPS/blob/main/images/vehicles/observer/build_7.png)  | Wiring the Arduino Due. I wire a USB-c adapter to the Arduino, so I can use just a normal USB/USB-c cable to connect the Nano to the Due, rather than having to deal with any GPIO setup on the Nano (I found the Nano a bit of a hassle in that regard). |
 | Step 8 | ![Step 8](https://github.com/mattcalhoun1/LVPS/blob/main/images/vehicles/observer/build_8.png)  | The layers are finished, and I have added two rails to the top, upon which I have mounted the camera rotation/tilt bases I purchased from Yahboom. |
 
+
+# Finished Product
+The complete build took about 3 days, and the finished product is shown below. By this point, I have added code to the Due for controlling the LIDAR and camera mounts, and am working on the Nano setup.
+
+The current version of the code running on the Arduino Due can be found in my [Vehicles Repo](https://github.com/mattcalhoun1/Vehicles/tree/main/Observer).
+
+| View Angle  | Image |
+| ------------- | ------------- |
+| Top | ![Top](https://github.com/mattcalhoun1/LVPS/blob/main/images/vehicles/observer/final_top.png)  |
+| Front | ![Front](https://github.com/mattcalhoun1/LVPS/blob/main/images/vehicles/observer/final_front.png)  |
+| Left | ![Left](https://github.com/mattcalhoun1/LVPS/blob/main/images/vehicles/observer/final_left.png)  |
+| Right | ![Right](https://github.com/mattcalhoun1/LVPS/blob/main/images/vehicles/observer/final_right.png)  |
+| Rear | ![Rear](https://github.com/mattcalhoun1/LVPS/blob/main/images/vehicles/observer/final_rear.png)  |
 
 
 
