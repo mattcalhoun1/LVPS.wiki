@@ -3,26 +3,10 @@ Within the context of LVPS, I define 0° as directly in front of the vehicle, -9
 
 flowchart view of the algorithm
 
-summary description
+Getting from a map and some images to a set of coordinates and heading is quite a task. Several math and computer science techniques are combined to produce a reasonable position estimate, and the process is described as follows.
 
 # Detecting Landmarks
-**Basement Model**
-This model is trained to find objects that happen to be sitting in my basement (which I acquired from Hobby Lobby). I selected random objects that seemed they would be easy to distinguish and somewhat symmetrical. 
-| Object | Image | Description |
-| ------ | ----- | ----------- |
-| Windmill | ![Windmill](https://github.com/mattcalhoun1/LVPS/blob/main/images/models/windmill.png) | The model seems to _love_ this thing. I mean, if just a fraction of it is visible, the model finds it every time. I think the pattern of the blades makes it obvious. This was a great choice. |
-| Cat Tree | ![Tree](https://github.com/mattcalhoun1/LVPS/blob/main/images/models/cat_tree.png) | The model almost always finds this as well, and its symmetry make it easily identifiable from all sides. |
-| House | ![House](https://github.com/mattcalhoun1/LVPS/blob/main/images/models/house.png) | This is a small cabin, and the model does a good job of finding it. However, it does get a little weird with the boundary boxes sometimes with this one. |
-| Cone | ![Tree](https://github.com/mattcalhoun1/LVPS/blob/main/images/models/cone.png) | I thought this would be great, but so far I'm less than impressed with results. We'll see. |
-| Pineapple | ![Pineapple](https://github.com/mattcalhoun1/LVPS/blob/main/images/models/pineapple.png) | This one needs some more experimentation, but the model does seem to find it pretty well. |
-| Gazing Ball | ![Gazing Ball](https://github.com/mattcalhoun1/LVPS/blob/main/images/models/gazing_ball.png) | The model finds this everywhere, even when it's _not_ there. I have not figured what it appears similar to, but this may not be a great choice. |
-| Speaker | ![Speaker](https://github.com/mattcalhoun1/LVPS/blob/main/images/models/speaker.png) | This one doesn't seem to be very recognizable, but time will tell. |
-| Doll House | ![Doll House](https://github.com/mattcalhoun1/LVPS/blob/main/images/models/dollhouse.png) | This is my wildcard. I haven't actually tried it on the map yet. I don't even know where it came from (not Hobby Lobby). |
-
-**Lights Model**
-The second object detection model I am working with is trained to locate a certain model of IR lights (although it does find other lights as well). I chose a camera-mounted rechargeable IR light that is easy to acquire from Amazon. 
-![Horizontal Angles](https://github.com/mattcalhoun1/LVPS/blob/main/images/model/lights.png)
-For each distinct light-based landmark, I place the lights in a pattern that is easy to identify, so if lights are identified on an image by the model, some additional calculations are done to determine if they are aligned in a pattern we expect, before we consider it an actual _landmark_. This technique is quite effective. It also helps to counter one of the shortcomings I've been finding with my detection models. With my models, the boundary boxes are almost always a little to large or small, meaning the object will be reported as taller, shorter, wider, or more narrow than it actually appears in the image. As long as the _center_ of the object is good, the angle relative to the camera base is going to be a good reading. However, given that size is directly based on the bounding box height, that measurement is almost certainly incorrect. One technique I've played with for solving this size issue is making landmarks a combination of objects, such as a light pattern. If the light pattern is a series of vertical lights, and the height of the landmark is considered to be the distance between the center of the top light and bottom light, the height (in pixels) becomes quite accurate, even with the bounding boxes being too large or small. For that reason, light-based landmarks receive a higher priority within this set of calculations.
+On the map, some known landmarks are identified. The information for each landmark includes the X,Y coordinates, size, pattern (if lights), which object detection model will find it, and what it will be identified as by that model. More information about the models can be found on the (models page)[https://github.com/mattcalhoun1/LVPS/wiki/Object-Detection-Models]. There may be as few as 2 landmarks, or many more. The coordinates given to these landmarks are the basis of _all_ coordinates for the plane. The landmarks can be outside the boundaries, within, or any combination. They can be from a single object detection model or from multiple.
 
 # Smoothing
 The values returned by our object detection models can be a little erratic. When an object first appears in the view (after some movement), it can take a few frames for the bounding box to narrow down as far as it's going to. We want the best bounding boxes we can get, so I use a smoothing technique (if configured) where the object detection is repeated a given number of times until we have a nice set of samples. From that set of samples, we find means and standard deviations for the different bounding boxes. We drop any obvious outliers, and the mean of the remaining values becomes what we actually consider to be the landmark's bounding box.
