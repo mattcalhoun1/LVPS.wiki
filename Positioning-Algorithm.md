@@ -1,6 +1,7 @@
 # Summary
 Within the context of LVPS, I define 0° as directly in front of the vehicle, -90° represents port (left) side, and 90° represents the starboard (right) side of the vehicle. -180° or 180° both represent the rear of the vehicle.
 
+# Flowchart
 ![Positioning Flowchart](https://github.com/mattcalhoun1/LVPS/blob/main/illustrations/LVPS_Algorithm.drawio.svg)
 
 Getting from a map and some images to a set of coordinates and heading is quite a task. Several math and computer science techniques are combined to produce a reasonable position estimate, and the process is described as follows.
