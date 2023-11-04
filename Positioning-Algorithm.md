@@ -10,14 +10,14 @@ summary description
 This model is trained to find objects that happen to be sitting in my basement (which I acquired from Hobby Lobby). I selected random objects that seemed they would be easy to distinguish and somewhat symmetrical. 
 | Object | Image | Description |
 | ------ | ----- | ----------- |
-| Windmill | ![Windmill](https://github.com/mattcalhoun1/LVPS/blob/main/illustrations/windmill.png) | The model seems to _love_ this thing. I mean, if just a fraction of it is visible, the model finds it every time. I think the pattern of the blades makes it obvious. This was a great choice. |
-| Cat Tree | ![Tree](https://github.com/mattcalhoun1/LVPS/blob/main/illustrations/cat_tree.png) | The model almost always finds this as well, and its symmetry make it easily identifiable from all sides. |
-| House | ![House](https://github.com/mattcalhoun1/LVPS/blob/main/illustrations/house.png) | This is a small cabin, and the model does a good job of finding it. However, it does get a little weird with the boundary boxes sometimes with this one. |
-| Cone | ![Tree](https://github.com/mattcalhoun1/LVPS/blob/main/illustrations/cone.png) | I thought this would be great, but so far I'm less than impressed with results. We'll see. |
-| Pineapple | ![Pineapple](https://github.com/mattcalhoun1/LVPS/blob/main/illustrations/pineapple.png) | This one needs some more experimentation, but the model does seem to find it pretty well. |
-| Gazing Ball | ![Gazing Ball](https://github.com/mattcalhoun1/LVPS/blob/main/illustrations/gazing_ball.png) | The model finds this everywhere, even when it's _not_ there. I have not figured what it appears similar to, but this may not be a great choice. |
-| Speaker | ![Speaker](https://github.com/mattcalhoun1/LVPS/blob/main/illustrations/speaker.png) | This one doesn't seem to be very recognizable, but time will tell. |
-| Doll House | ![Doll House](https://github.com/mattcalhoun1/LVPS/blob/main/illustrations/dollhouse.png) | This is my wildcard. I haven't actually tried it on the map yet. I don't even know where it came from (not Hobby Lobby). |
+| Windmill | ![Windmill](https://github.com/mattcalhoun1/LVPS/blob/main/images/models/windmill.png) | The model seems to _love_ this thing. I mean, if just a fraction of it is visible, the model finds it every time. I think the pattern of the blades makes it obvious. This was a great choice. |
+| Cat Tree | ![Tree](https://github.com/mattcalhoun1/LVPS/blob/main/images/models/cat_tree.png) | The model almost always finds this as well, and its symmetry make it easily identifiable from all sides. |
+| House | ![House](https://github.com/mattcalhoun1/LVPS/blob/main/images/models/house.png) | This is a small cabin, and the model does a good job of finding it. However, it does get a little weird with the boundary boxes sometimes with this one. |
+| Cone | ![Tree](https://github.com/mattcalhoun1/LVPS/blob/main/images/models/cone.png) | I thought this would be great, but so far I'm less than impressed with results. We'll see. |
+| Pineapple | ![Pineapple](https://github.com/mattcalhoun1/LVPS/blob/main/images/models/pineapple.png) | This one needs some more experimentation, but the model does seem to find it pretty well. |
+| Gazing Ball | ![Gazing Ball](https://github.com/mattcalhoun1/LVPS/blob/main/images/models/gazing_ball.png) | The model finds this everywhere, even when it's _not_ there. I have not figured what it appears similar to, but this may not be a great choice. |
+| Speaker | ![Speaker](https://github.com/mattcalhoun1/LVPS/blob/main/images/models/speaker.png) | This one doesn't seem to be very recognizable, but time will tell. |
+| Doll House | ![Doll House](https://github.com/mattcalhoun1/LVPS/blob/main/images/models/dollhouse.png) | This is my wildcard. I haven't actually tried it on the map yet. I don't even know where it came from (not Hobby Lobby). |
 
 **Lights Model**
 The second object detection model I am working with is trained to locate a certain model of IR lights (although it does find other lights as well). I chose a camera-mounted rechargeable IR light that is easy to acquire from Amazon. 
