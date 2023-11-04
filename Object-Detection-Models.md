@@ -15,6 +15,7 @@ This model is trained to find objects that happen to be sitting in my basement (
 The second object detection model I am working with is trained to locate a certain model of IR lights (although it does find other lights as well). I chose a camera-mounted rechargeable IR light that is easy to acquire from Amazon. 
 
 | Object | Image | Description |
+| ------ | ----- | ----------- |
 | Single IR Light | ![Horizontal Angles](https://github.com/mattcalhoun1/LVPS/blob/main/images/models/lights.png) | This is the IR light the object detection model is trained to find. That is the _only_ thing this model knows how to find. |
 | Light Landmarks | ![Horizontal Angles](https://github.com/mattcalhoun1/LVPS/blob/main/images/models/light_landmark.png) | After the light model has returned all the light bounding boxes, some additional logic is applied to check if the lights appear in patterns. Currently the only pattern I am looking for is vertical lines. However, I will probably add squares and other shapes. The nice thing is I'll be able to add new patterns without retraining the model. On the map, if a landmark is light-based, it will include the pattern, as well as how many lights are in the set. So, a set of 3 lights in a vertical line might be one landmark, while a set of 5 in a different line might be a separate landmark. |
 
