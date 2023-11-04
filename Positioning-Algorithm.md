@@ -31,8 +31,16 @@ This wiki limits symbol representation a little bit, so for purposes of describi
 | \|\| _LA_ - _LB_ \|\| | Very High | As defined on the map, we can calculate the exact distance between _LA_ and _LB_ |
 | ∠↑_LA_ | High | As long as our camera view has not been altered in some way (vehicle bent/etc), we can be pretty confident on the measurement that tells us the degrees between the front of the vehicle and ↑_LA_. |
 | ∠↑_LB_ | High | Again, we can be pretty confident in the degrees where _LB_ appears, relative to 0°. |
-| \|\| _LA_ - _LB_ \|\| | Very High | As defined on the map, we can calculate the exact distance between _LA_ and _LB_ |
+| \|\| **※** - _LA_ \|\| | Medium | Distance between vehicle center and _LA_. This measurement is based a few factors, mentioned in the distance section above. Since there is significant room for error in this measurement, we can only have Medium confidence. |
+| \|\| **※** - _LB_ \|\| | Medium | Distance between vehicle center and _LB_. |
 
+The missing pieces: what is the angle from 
+
+We want to apply basic trigonometry to 
+
+What we are trying to calculate at this point is _how 
+
+We likely have 
 We take sort of a divide and conquer approach to the calculations that need to be done.
 
 
