@@ -8,11 +8,37 @@ summary description
 # Detecting Landmarks
 how vision model does it
 
+This wiki limits symbol representation a little bit, so for purposes of describing the calculations, I will use the following notation:
+* **↑** A ray from the front of the vehicle, or 0°, or on diagrams, I may not this as a ray named _Z_ (for zero).
+* **∠↑_LA_** Angle between 0° and where _LA_ visually appears. If you draw a ray from the vehicle center to _LA_, this represents the angle between **↑** and the _LA_ ray you just imagined.
+* **※** Represents the current X,Y coordinates of the center of the vehicle.
+* Math people, feel free to pause and gag at this point...Ok, let's continue.
+
 # Calculating Direction
-This one is pretty straightforward and accurate
+Once we have identified landmarks, which camera they each showed up on, and the pixel boundaries of each object, we can use that to find the angle of the center of each landmark, relative to the front of the vehicle. Then, we will end up with knowledge of things like _Landmark A is at 90°_ and _Landmark B is at -90°_. As long as our vehicle is not upside down, that tells us we are directly between the two landmarks. Of course, it's rarely going to be that simple. The diagram below shows the horizontal angles involved in the calculations we will need to do.
+
+![Horizontal Angles](https://github.com/mattcalhoun1/LVPS/blob/main/illustrations/landmark_angle.png)
+
+Starting with Landmark A, we want to find the position in degrees, where it appears visually, relative to the front of the vehicle (**↑**). 
+1. Using boundary boxes given by the vision model(s), convert the pixel center of each landmark to _degrees from horizontal field of view center_, with 0° being the horizontal center. I'm going to spare the details of how I do that for now, but it's not that complicated.
+2. Find the angle between **↑** and _C1_ (the camera horizontal focal center). This tells us at what degrees the camera is currently aimed.
+3. Find the angle between _C1_ and _LA_. This tells us how far landmark A appears to be from the center of camera 1.
+That is going to be the angle between **↑** and _C1_ (the camera horizontal focal center). 
+4. Finding difference between the angles found in step 2 and 3 will provide us with visual horizontal position (in degrees) of the landmark, relative to the front of the vehicle (**↑**).
+
+We repeat the steps above for every landmark and every camera. In addition to keeping the camera where the landmark was found, the pixel location, and the relative position (in degrees), we also store a _confidence_ value, which was provided by the vision model. If a landmark shows up twice (maybe the same camera saw it twice when rotation was smaller than the FOV), only the version with the highest confidence is used for future calculations.
 
 # Calculating Distance
-distance estimation using trig, enhancement using lidar
+The best we can do, given only visually observable information with imprecise bounding boxes, is use a few trig calculations to _estimate_ distances. 
+
+![Vertical Angles Involved](https://github.com/mattcalhoun1/LVPS/blob/main/illustrations/visual_distance.png)
+
+In this case, I have used a series of vertically-aligned IR lights as an example of a landmark. So, object detection _should_ have done a pretty decent job of identifying the boundaries for this.
+1. Find the visual height, _in degrees_, of the landmark. I need to add a section on how that is done, but we basically use knowledge of the image resolution, the resolution of the down-scaled copy we fed to the object detection model, the current vertical field of view of the camera, and the boundary box height of the landmark.
+2. 
+
+# Smoothing
+
 
 # Fuzzy Trigonometry
 At this point, we have a lot of measurements, with varying degrees of accuracy. Any distances between landmarks are known facts, based on our predefined map, which has concrete X,Y values for each one. Assuming the camera mounts have not been damaged, we can have high confidence in the vehicle-relative angle of each landmark (relative to the front of the vehicle), as reported by the object detection models. However, there are a couple of big problems. 
@@ -20,11 +46,6 @@ At this point, we have a lot of measurements, with varying degrees of accuracy. 
 Let's assume we have found two landmarks, which we will call _LA_ and _LB_. Let's also assume the object detection model did correctly identify these landmarks (which isn't an entirely safe assumption, but we'll ignore that for now).
 
 
-This wiki limits symbol representation a little bit, so for purposes of describing the calculations, I will use the following notation:
-* **↑** A ray from the front of the vehicle, or 0°
-* **∠↑_LA_** Angle between 0° and where _LA_ visually appears. If you draw a ray from the vehicle center to _LA_, this represents the angle between **↑** and the _LA_ ray you just imagined.
-* **※** Represents the current X,Y coordinates of the center of the vehicle.
-* Math people, feel free to pause and gag at this point...Ok, let's continue.
 
 | Measurement | Confidence Level | Description |
 | ----------- | ---------------- | ----------- |
