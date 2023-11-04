@@ -1,3 +1,12 @@
+# Tensorflow
+My models are [Tensorflow](https://www.tensorflow.org/) models, as it is quite standard and very well-supported across many devices. There is a lot of good documentation, and an excellent selection of pre-trained models to facilitate transfer learning with good results.
+
+The object detection models will be running on somewhat computationally limited devices (although the Nano and CM4 are quite impressive for their size), so I am sticking with the [Lite version of Tensorflow](https://www.tensorflow.org/lite). I did experiment with non-lite models on the Nano, which it has a GPU optimized for. However, for my images (I want at 640x640 to run through the models to enable my 'patterns' to work well), the fully-fledged Tensorflow models were too much for the Nano and basically froze it.
+
+# SSD Mobilenet V2
+| Transfer Learning | Label Studio |
+| To train my models, I started with [SDD Mobilenet V2](https://www.kaggle.com/models/iree/ssd-mobilenet-v2) as a base model. This model is pre-trained on the COCO data set, which is a big batch of some random household images. As part of the training, it learns various things, that make it so that with just a little further customization/training, it can learn to find whatever household objects you like. I then further trained the model on the 2,000 or so images I captured and labeled my self (ugg). The labeling took days, and at some points my clicking finger became unresponsive, but somehow I persevered, and we now have a couple of trained models that seem to work pretty well. | ![Windmill](https://github.com/mattcalhoun1/LVPS/blob/main/images/models/studio.png) |
+
 # Basement Model
 This model is trained to find objects that happen to be sitting in my basement (which I acquired from Hobby Lobby). I selected random objects that seemed they would be easy to distinguish and somewhat symmetrical. 
 | Object | Image | Description |
