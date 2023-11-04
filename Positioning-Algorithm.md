@@ -1,5 +1,8 @@
 # Summary
 Going from a map and some images to a set of coordinates and heading is quite a task. Several math and computer science techniques are combined to produce a reasonable position estimate, and the process is described on this page. It is important to note that within the context of LVPS, I define 0° as directly in front of the vehicle, -90° represents port (left) side, and 90° represents the starboard (right) side of the vehicle. -180° or 180° both represent the rear of the vehicle. A flowchart of the entire process can be viewed [here](https://raw.githubusercontent.com/mattcalhoun1/LVPS/main/illustrations/LVPS_Algorithm.drawio.svg).
+| Vehicle Relative Heading | Map Relative Heading |
+| ------------------------ | -------------------- |
+| ![Vehicle Relative](https://github.com/mattcalhoun1/LVPS/blob/main/illustrations/vehicle_relative.png) | ![Map Relative](https://github.com/mattcalhoun1/LVPS/blob/main/illustrations/map_relative.png) |
 
 # Detecting Landmarks
 On the map, some known landmarks are identified. The information for each landmark includes the X,Y coordinates, size, pattern (if lights), which object detection model will find it, and what it will be identified as by that model. More information about the models can be found on the (models page)[https://github.com/mattcalhoun1/LVPS/wiki/Object-Detection-Models]. There may be as few as 2 landmarks, or many more. The coordinates given to these landmarks are the basis of _all_ coordinates for the plane. The landmarks can be outside the boundaries, within, or any combination. They can be from a single object detection model or from multiple.
