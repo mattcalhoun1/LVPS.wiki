@@ -8,6 +8,10 @@ summary description
 # Detecting Landmarks
 how vision model does it
 
+# Smoothing
+The values returned by our object detection models can be a little erratic. When an object first appears in the view (after some movement), it can take a few frames for the bounding box to narrow down as far as it's going to. We want the best bounding boxes we can get, so I use a smoothing technique (if configured) where the object detection is repeated a given number of times until we have a nice set of samples. From that set of samples, we find means and standard deviations for the different bounding boxes. We drop any obvious outliers, and the mean of the remaining values becomes what we actually consider to be the landmark's bounding box.
+
+
 This wiki limits symbol representation a little bit, so for purposes of describing the calculations, I will use the following notation:
 * **↑** A ray from the front of the vehicle, or 0°, or on diagrams, I may not this as a ray named _Z_ (for zero).
 * **∠↑_LA_** Angle between 0° and where _LA_ visually appears. If you draw a ray from the vehicle center to _LA_, this represents the angle between **↑** and the _LA_ ray you just imagined.
@@ -63,28 +67,28 @@ Let's assume we have found two landmarks, which we will call _LA_ and _LB_. Let'
 | \|\| **※** - _LA_ \|\| | Medium | Distance between vehicle center and _LA_. This measurement is based a few factors, mentioned in the distance section above. Since there is significant room for error in this measurement, we can only have Medium confidence. |
 | \|\| **※** - _LB_ \|\| | Medium | Distance between vehicle center and _LB_. |
 
-Focusing on just that pair of sighted landmarks, we can calculate the visual degrees between the two (from the vehicle's perspective). We will call that 
-
-
-* **Inaccuracy of object detection models. ** It is quite possible (even likely) that the information from the object detection models is not perfect. It probably made the boundary boxes a little to large or small, meaning the object will be reported as taller, shorter, wider, or more narrow than it actually appears in the image. As long as the _center_ of the object is good, the angle relative to the camera base is going to be a good reading. However, given that size is directly based on the bounding box height, that measurement is almost certainly incorrect. One technique I've played with for solving this size issue is making landmarks a combination of objects, such as a light pattern. If the light pattern is a series of vertical lights, and the height of the landmark is considered to be the distance between the center of the top light and bottom light, the height (in pixels) becomes quite accurate, even with the bounding boxes being too large or small. For that reason, light-based landmarks receive a higher priority within this set of calculations.
+Focusing on just that pair of sighted landmarks, we can observe and calculate the visual degrees ∠_LALB_ between the two (from the vehicle's perspective) using the known field of view, etc. In the diagram below, that angle is shown with the red arc. The other known, segment _LALB_, has a length of the distance between the two landmarks. 
 
 # LIDAR
-Another distance pass is done (if configured), that attempts to collect LIDAR-based measurements, for each landmark where that is possible. A system configuration determines whether this LIDAR pass happens. Additionally, each landmark defined in the map has a setting indicating whether the landmark _should_ be visible to LIDAR. If so, the second pass checks the LIDAR data at the horizontal angle believed to currently contain the landmark (within .5 degrees either direction). If we get a LIDAR hit that seems reasonable, we substitute that LIDAR measurement for the visual-based distance, and boost the confidence value of that distance measurement (which will leave shrink the search space on that particular value when the _Length Finder_ algorithm takes over. 
-
+Another distance pass is done (if configured), that attempts to collect LIDAR-based measurements, for each landmark where that is possible. A system configuration determines whether this LIDAR pass happens. Additionally, each landmark defined in the map has a setting indicating whether the landmark _should_ be visible to LIDAR. If so, the second pass checks the LIDAR data at the horizontal angle believed to currently contain the landmark (within .5 degrees either direction). If we get a LIDAR hit that seems reasonable, we substitute that LIDAR measurement for the visual-based distance, and boost the confidence value of that distance measurement (which will leave shrink the search space on that particular value when the _Genetic Length Finder_ algorithm takes over. 
 
 # Length Finder - Genetic Search
+Given that every vehicle-to-landmark measurement is either visually estimated or returned from LIDAR that has about a 2% margin of error, it is almost certain that if we try to triangulate with the measurements above, no triangle will match. Given that, we need to focus on the _estimated_ lengths, and play with them a little bit until we come up with some workable values. To accomplish this, I created a _genetic length finder_, which uses an evolutionary algorithm to find potential improvements to the estimated distances. I will probably add another section on that later, but the technique is summarized very well in _Grokking Artificial Intelligence Algorithms_ (Hurbans), as well as various other sources. Essentially it is repeatedly tries different potential values by 'mating' solution sets, finding the best performing ones and culling the low performers, until some condition is met (time limit, good enough solutions found, etc). I won't go much more into detail beyond that, except to say that search algorithm is coded in such a way that lower confidence values (visually-estimated distances) are allowed more room to 'explore' than higher confidence values (LIDAR). There is a lot to discuss there, but it needs a dedicated page with some code samples to adequately explain.
+
 
 Improving accuracy of the distance measurements, using a genetic search algorithm.
 By this point, we have a known distance (landmark A -> landmark b) 
 
 There is a lot of room for performance improvement in this particular area. While the genetic search algorithm does seem to work pretty well, it is very expensive, time-wise. A faster solution may be possible by making use of the __Fuzzy Circle__ techniques (Anand & Bharatraj). For now, I will leave that as a future optimization. 
 
-# Smoothing
 
 
 # Extracting Coordinates and Heading
 
 # clustering
+
+* **Inaccuracy of object detection models. ** It is quite possible (even likely) that the information from the object detection models is not perfect. It probably made the boundary boxes a little to large or small, meaning the object will be reported as taller, shorter, wider, or more narrow than it actually appears in the image. As long as the _center_ of the object is good, the angle relative to the camera base is going to be a good reading. However, given that size is directly based on the bounding box height, that measurement is almost certainly incorrect. One technique I've played with for solving this size issue is making landmarks a combination of objects, such as a light pattern. If the light pattern is a series of vertical lights, and the height of the landmark is considered to be the distance between the center of the top light and bottom light, the height (in pixels) becomes quite accurate, even with the bounding boxes being too large or small. For that reason, light-based landmarks receive a higher priority within this set of calculations.
+
 
 # References
 Hurbans R. (2020). Evolutionary Algorithms.  In R. Hurbans, Grokking Artificial Intelligence Algorithms (pp. 91-135). _Manning_.
