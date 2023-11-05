@@ -41,15 +41,15 @@ We also have to take altitude into account, as if the cameras are positioned hig
 In the diagram, _PT_ is the projection "top", and that is the value we are solving for. It represents the ground distance between the camera and the landmark. 
 
 Beginning with the oblique triangle...
-1. **Calculate ∠_LH_, or the visual height, _in degrees_, of the landmark**. I need to add a section on how that is done, but we basically use knowledge of the image resolution, the resolution of the down-scaled copy we fed to the object detection model, the current vertical field of view of the camera, and the boundary box height of the landmark.
+1. **Calculate ∠ _LH_ , or the visual height, _in degrees_, of the landmark**. I need to add a section on how that is done, but we basically use knowledge of the image resolution, the resolution of the down-scaled copy we fed to the object detection model, the current vertical field of view of the camera, and the boundary box height of the landmark.
 2. **Find the degree/height ratio in our current view of the landmark**. By this, I mean how many degrees per inch, mm, or whatever unit the height is mapped in.
 3. Use the degree/height ratio to **calculate how many degrees were added to the visual height of the landmark**, when we overlaid the projection. In the diagram, this is highlighted by the green dashed arc. It is the visual height (degrees) of the _projection extension_, if we were able to observe it.
-4. **Find the visual projection height ∠_PH_ (in degrees)** by adding the visual degree height of the landmark to the _projection extension_ degree height, and we now have a second angle in our right triangle (identified by the blue dashed arc).
+4. **Find the visual projection height ∠ _PH_ (in degrees)** by adding the visual degree height of the landmark to the _projection extension_ degree height, and we now have a second angle in our right triangle (identified by the blue dashed arc).
 
 Now back to the right triangle...
 1. **Calculate the projection height _PH_** (camera altitude - landmark bottom) in units, not degrees. We know these values because altitude is available on the vehicle any time, and the unit height of the landmark is available by consulting the map.
-6. Find the hypotenuse: _LB_ = _PH_ / sin(∠_PH_) 
-7. Finally find our ground distance, _PT_ = √(_LB_² - _PH_²)
+6. Find the hypotenuse: _LB_ = _PH_ / sin(∠ _PH_ ) 
+7. Finally find our ground distance, _PT_ = √( _LB_ ² - _PH_ ²)
 
 # Fuzzy Trigonometry
 After repeating the calculations above for every landmark found on every camera at one point in time, we have a lot of measurements, with varying degrees of accuracy. Any distances between two landmarks are known facts, based on our predefined map, which has concrete X,Y values for each landmark. Assuming the camera mounts have not been damaged, we can have high confidence in the vehicle-relative angle of each landmark (relative to the front of the vehicle), as reported by the object detection models. However, the vehicle-to-landmark distance measurements are _estimates_, based only on vision, which is a problem. 
