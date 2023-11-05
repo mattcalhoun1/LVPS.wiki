@@ -12,7 +12,7 @@ The values returned by our object detection models can be a little erratic. When
 
 This wiki limits symbol representation a little bit, so for purposes of describing the calculations, I will use the following notation:
 * **↑** A ray from the front of the vehicle, or 0°, or on diagrams, I may not this as a ray named _Z_ (for zero).
-* **∠↑ _LA_ ** Angle between 0° and where _LA_ visually appears. If you draw a ray from the vehicle center to _LA_, this represents the angle between **↑** and the _LA_ ray you just imagined.
+* **∠↑ _LA_** Angle between 0° and where _LA_ visually appears. If you draw a ray from the vehicle center to _LA_, this represents the angle between **↑** and the _LA_ ray you just imagined.
 * **※** Represents the current X,Y coordinates of the center of the vehicle.
 
 # Calculating Direction
