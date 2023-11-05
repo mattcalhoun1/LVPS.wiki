@@ -12,7 +12,7 @@ The values returned by our object detection models can be a little erratic. When
 
 This wiki limits symbol representation a little bit, so for purposes of describing the calculations, I will use the following notation:
 * **↑** A ray from the front of the vehicle, or 0°, or on diagrams, I may not this as a ray named _Z_ (for zero).
-* **∠↑_LA_** Angle between 0° and where _LA_ visually appears. If you draw a ray from the vehicle center to _LA_, this represents the angle between **↑** and the _LA_ ray you just imagined.
+* **∠↑ _LA_ ** Angle between 0° and where _LA_ visually appears. If you draw a ray from the vehicle center to _LA_, this represents the angle between **↑** and the _LA_ ray you just imagined.
 * **※** Represents the current X,Y coordinates of the center of the vehicle.
 
 # Calculating Direction
@@ -59,12 +59,12 @@ Let's assume we have found two landmarks, which we will call _LA_ and _LB_. Let'
 | Measurement | Confidence Level | Description |
 | ----------- | ---------------- | ----------- |
 | \|\| _LA_ - _LB_ \|\| | Very High | As defined on the map, we can calculate the exact distance between _LA_ and _LB_ |
-| ∠↑_LA_ | High | As long as our camera view has not been altered in some way (vehicle bent/etc), we can be pretty confident on the measurement that tells us the degrees between the front of the vehicle and ↑_LA_. |
-| ∠↑_LB_ | High | Again, we can be pretty confident in the degrees where _LB_ appears, relative to 0°. |
+| ∠↑ _LA_ | High | As long as our camera view has not been altered in some way (vehicle bent/etc), we can be pretty confident on the measurement that tells us the degrees between the front of the vehicle and ↑ _LA_. |
+| ∠↑ _LB_ | High | Again, we can be pretty confident in the degrees where _LB_ appears, relative to 0°. |
 | \|\| **※** - _LA_ \|\| | Medium | Distance between vehicle center and _LA_. This measurement is based a few factors, mentioned in the distance section above. Since there is significant room for error in this measurement, we can only have Medium confidence. |
 | \|\| **※** - _LB_ \|\| | Medium | Distance between vehicle center and _LB_. |
 
-Focusing on just that pair of sighted landmarks, we can observe and calculate the visual degrees ∠_LALB_ between the two (from the vehicle's perspective) using the known field of view, etc. In the diagram below, that angle is shown with the red arc. The other known, segment _LALB_, has a length of the distance between the two landmarks. 
+Focusing on just that pair of sighted landmarks, we can observe and calculate the visual degrees ∠ _LALB_ between the two (from the vehicle's perspective) using the known field of view, etc. In the diagram below, that angle is shown with the red arc. The other known, segment _LALB_, has a length of the distance between the two landmarks. 
 
 # LIDAR
 Another distance pass is done (if configured), that attempts to collect LIDAR-based measurements, for each landmark where that is possible. A system configuration determines whether this LIDAR pass happens. Additionally, each landmark defined in the map has a setting indicating whether the landmark _should_ be visible to LIDAR. If so, the second pass checks the LIDAR data at the horizontal angle believed to currently contain the landmark (within .5 degrees either direction). If we get a LIDAR hit that seems reasonable, we substitute that LIDAR measurement for the visual-based distance, and boost the confidence value of that distance measurement (which will leave shrink the search space on that particular value when the _Genetic Length Finder_ algorithm takes over. 
