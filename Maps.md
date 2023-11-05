@@ -11,11 +11,13 @@ Within LVPS, a _map_ is simply a JSON document that describes _landmarks_, _boun
 | Obstacles | Blocked off areas within the map, where the robot should not travel. This enables route planning algorithms to know where they should avoid on the map. |
 | Search | A set of objects that are considered searchable on the current map. This helps the _pilot_ ensure it has downloaded all the maps it needs for an assignment, prior to going off and doing its own thing. |
 
-# Example
-The following is a map of my basement. It demonstrates all of the above components.
+# Visual Example
+| Map Description | Screenshot |
+| --------------- | ---------- |
+| Lets look at the example of my basement. The JSON below defines many landmarks that can currently be found in my basement (windmill, cat tree, various IR light patterns, etc). You can see I've blocked of the pool table, as well as some other areas. A visual representation of what that looks like can be seen in the [Bot Captain](https://github.com/mattcalhoun1/LVPS/wiki/Bot-Captain-App) screenshot to the right. The screenshot shows the session of a robot, with its path highlighted in red. The path is not part of the map, so you can ignore that, but the rest of what you see _is_ part of the map. You do not need to create the map graphic, just the JSON document. The positioning software does all the rest.  | ![Map Screenshot](https://github.com/mattcalhoun1/LVPS/raw/main/images/botcaptain/map.png) |
 
-```json
-{
+# Code Example
+```json {
     "landmarks": {
 	"w_windmill": {
             "pattern":"na",
