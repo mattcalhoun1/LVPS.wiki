@@ -14,7 +14,6 @@ This wiki limits symbol representation a little bit, so for purposes of describi
 * **↑** A ray from the front of the vehicle, or 0°, or on diagrams, I may not this as a ray named _Z_ (for zero).
 * **∠↑_LA_** Angle between 0° and where _LA_ visually appears. If you draw a ray from the vehicle center to _LA_, this represents the angle between **↑** and the _LA_ ray you just imagined.
 * **※** Represents the current X,Y coordinates of the center of the vehicle.
-* Math people, feel free to pause and gag at this point...Ok, let's continue.
 
 # Calculating Direction
 Once we have identified landmarks, which camera they each showed up on, and the pixel boundaries of each object, we can use that to find the angle of the center of each landmark, relative to the front of the vehicle. Then, we will end up with knowledge of things like _Landmark A is at 90°_ and _Landmark B is at -90°_. As long as our vehicle is not upside down, that tells us we are directly between the two landmarks. Of course, it's rarely going to be that simple. The diagram below shows the horizontal angles involved in the calculations we will need to do.
