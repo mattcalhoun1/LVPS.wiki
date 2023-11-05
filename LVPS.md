@@ -1,4 +1,4 @@
-# Lightweight Vision Positioning System
+# Lightweight Visual Positioning System
 
 I am building a positioning system, which uses vision to navigate. It seems the DIY community is sort of empty-handed, when it comes to options for a good indoor positioning system, which would facilitate easier development of robots that do tasks which require navigation or searching. Based on the 5 minutes of research I did, most indoor positioning systems that attempt to be highly accurate rely on beacons of some sort (BLE, WiFi), rather than just vision. These systems seem to be high end, and in most cases, require a lot of onsite setup. In all honesty, I did not spend more than 5 minutes researching this, because I don't want to find any solutions (because I want to build one).
 
