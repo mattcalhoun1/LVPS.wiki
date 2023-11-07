@@ -51,7 +51,7 @@ Now back to the right triangle...
 6. Find the hypotenuse: _LB_ = _PH_ / sin(∠ _PH_ ) 
 7. Finally find our ground distance, _PT_ = √( _LB_ ² - _PH_ ²)
 
-# Fuzzy Trigonometry
+# "Fuzzy" Trigonometry
 After repeating the calculations above for every landmark found on every camera at one point in time, we have a lot of measurements, with varying degrees of accuracy. Any distances between two landmarks are known facts, based on our predefined map, which has concrete X,Y values for each landmark. Assuming the camera mounts have not been damaged, we can have high confidence in the vehicle-relative angle of each landmark (relative to the front of the vehicle), as reported by the object detection models. However, the vehicle-to-landmark distance measurements are _estimates_, based only on vision, which is a problem. 
 
 Let's assume we have found two landmarks, which we will call _LA_ and _LB_. Let's also assume the object detection model did correctly identify these landmarks (which isn't an entirely safe assumption, but we'll ignore that for now).
