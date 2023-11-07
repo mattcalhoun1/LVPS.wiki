@@ -36,3 +36,12 @@ In the case of _IR Light_ objects, a secondary algorithm runs against the findin
 | Triangle | Grouping of 3 lights in a triangle pattern (oriented sideways). | ![Lights Triangle](https://github.com/mattcalhoun1/LVPS/blob/main/images/models/lights_triangle.png) |
 
 Looking for _patterns_ of lights, rather than individual objects (like on the basement model) is very effective at countering one of the shortcomings I've been finding with my detection models. The boundary boxes identified by the Tensorflow models are almost always a little to large or small, meaning the object will be reported as taller, shorter, wider, or more narrow than it actually appears in the image. As long as the _center_ of the object is good, the angle relative to the camera base is going to be a good reading. However, given that size is directly based on the bounding box height, that measurement is almost certainly incorrect. By combining objects into a pattern, the size of each one doesn't matter, so much as the center of each object. If the light pattern is a series of vertical lights, and the height of the landmark is considered to be the distance between the center of the top light and bottom light, the height (in pixels) becomes quite accurate, even with the bounding boxes being too large or small. For that reason, light-based landmarks receive a higher priority within this set of calculations.
+
+# Interpreting Images
+A detailed description of how the bounding boxes are converted to position can be found on the LVPS Algorithm page. However, a quick summary of the process is shown in the images here.
+| Interpreting Images and Object Detection Model Output |
+| ------------ |
+![Image Example](https://github.com/mattcalhoun1/LVPS/blob/main/images/vision/cropped_model_overlay.png) |
+| ![Finding Landmarks](https://github.com/mattcalhoun1/LVPS/blob/main/images/vision/cropped_model_overlay_grid.png) |
+| ![Distances](https://github.com/mattcalhoun1/LVPS/blob/main/images/vision/triangle.png) |
+| ![Landmark Angles](https://github.com/mattcalhoun1/LVPS/blob/main/images/vision/angles_overlay.png) |
