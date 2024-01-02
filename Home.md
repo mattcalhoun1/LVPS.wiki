@@ -9,7 +9,7 @@ LVPS is a non-GPS positioning system that is capable of using only vision to tra
 # Documents
 [Capstone Document](../blob/main/docs/Capstone.docx) - Detailed documentation of how LVPS works. This contains much of the same information that can be found in this wiki, but in more formal detail.
 
-[Cooperative Autonomous Search Robots](https://github.com/mattcalhoun1/LVPS/blob/main/docs/CooperativeAutonomousSearchRobots.docx) - Idea (partially implemented) for utilizing LVPS, or any other positioning system, along with reinforcement learning to train robots on cooperative tasks.
+[Cooperative Autonomous Search Robots](../blob/main/docs/CooperativeAutonomousSearchRobots.docx) - Idea (partially implemented) for utilizing LVPS, or any other positioning system, along with reinforcement learning to train robots on cooperative tasks.
 
 
 # Project Status
