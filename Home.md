@@ -7,13 +7,14 @@ LVPS is a non-GPS positioning system that is capable of using only vision to tra
 [![Short Search Demonstration](https://img.youtube.com/vi/4Bum-ED4Oyw/0.jpg)](https://www.youtube.com/watch?v=4Bum-ED4Oyw)
 
 # Documents
-[Capstone Document](../blob/main/docs/Capstone.docx) - Detailed documentation of how LVPS works. This contains much of the same information that can be found in this wiki, but in more formal detail.
+[LVPS Technical Doc](https://altwaredevelopment-my.sharepoint.com/:w:/p/matt/ESYgMOiC_hBJq-zxifKV5qMBPi7qDmQSM1V6Hw1zrEdkjQ?e=6fFtgS) - Detailed documentation of how LVPS works. This contains much of the same information that can be found in this wiki, but in more formal detail.
 
-[Cooperative Autonomous Search Robots](../blob/main/docs/CooperativeAutonomousSearchRobots.docx) - Idea (partially implemented) for utilizing LVPS, or any other positioning system, along with reinforcement learning to train robots on cooperative tasks.
+[Cooperative Autonomous Search Robots](https://altwaredevelopment-my.sharepoint.com/:w:/p/matt/EYXa4BzoHf9FoQ8Vx799DzABQ5IqcsYvxzTPRu0ycCUOVg?e=FpZRF3) - Prototype for utilizing LVPS, or any other positioning system, along with reinforcement learning to train robots on cooperative tasks.
 
 
 # Project Status
 This system is currently being tested, but you can read about how it works by looking through this wiki.
 
 # About Me
-I am building this system for fun, and as a capstone project for my master's degree in A.I. You can find more about my background on [LinkedIn](https://www.linkedin.com/in/matt-calhoun-74572828/).
+[LinkedIn](https://www.linkedin.com/in/matt-calhoun-74572828/)
+[Altware Development LLC](https://www.altwaredevelopment.com)
